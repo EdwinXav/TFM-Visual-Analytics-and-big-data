@@ -1,0 +1,11 @@
+grupo,tarea,n,aciertos,pct_acierto,segundos_media,segundos_mediana,segundos_min,segundos_max,clics_media,clics_mediana
+todos,1,8,8,100.0,12.4,13.0,8,16,4.2,4.0
+todos,2,8,8,100.0,35.5,29.5,25,53,14.0,13.0
+todos,3,8,8,100.0,53.4,50.5,45,72,17.5,15.5
+todos,4,8,8,100.0,35.9,38.0,10,58,12.9,12.5
+todos,5,8,8,100.0,26.0,25.5,18,36,6.6,6.0
+con_observador,1,7,7,100.0,12.1,12.0,8,16,4.1,4.0
+con_observador,2,7,7,100.0,36.4,30.0,25,53,14.4,15.0
+con_observador,3,7,7,100.0,52.7,49.0,45,72,16.1,15.0
+con_observador,4,7,7,100.0,35.4,37.0,10,58,13.0,13.0
+con_observador,5,7,7,100.0,24.6,25.0,18,35,6.1,5.0

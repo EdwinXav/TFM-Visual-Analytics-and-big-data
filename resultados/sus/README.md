@@ -5,7 +5,13 @@
   - `tN_clics`: clics sobre el dashboard durante la tarea.
   - `tN_acierto`: `si` / `no`, comprobado después con la respuesta escrita en el formulario.
   - `dispositivo`: portátil, monitor externo, etc.
-- `respuestas_forms.csv` (pendiente): exportación anonimizada de Microsoft Forms.
+- `respuestas_forms.csv`: respuestas de Microsoft Forms (exportadas el 29/11/2026), sin datos identificativos: número de respuesta, horas de inicio y envío (UTC), código, respuestas a las tareas, ítems SUS (1–5) y preguntas abiertas. El ensayo P0 se borró del formulario antes de las sesiones.
+- Salidas de `python -m src.evaluacion.sus`:
+  - `sus_participantes.csv`: puntuación SUS de cada participante y si respondió con el patrón extremo (5 en los ítems positivos y 1 en los negativos).
+  - `sus_items.csv`: media, rango y aportación media de cada ítem.
+  - `sus_resumen.csv`: media, desviación, mediana, rango e intervalo de confianza del 95 % (t de Student).
+  - `tareas_resumen.csv`: acierto, tiempo y clics por tarea, con todos los participantes y solo con las sesiones con observador (P8 se midió a sí mismo).
+  - El script avisa de las tareas en que la respuesta escrita no coincide con el acierto anotado (P2, tarea 5: error de tecleo comprobado de palabra en la sesión).
 
 Respuestas correctas con el conjunto `n100000` (ver `dashboard/diseno.md`, sección 5):
 
