@@ -11,6 +11,7 @@ Lee solo ficheros ya guardados en ``resultados/`` (no mide nada) y escribe:
 from __future__ import annotations
 
 import argparse
+import json
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
@@ -189,6 +190,7 @@ def md(df: pd.DataFrame) -> str:
 def tablas(res: Path, e: pd.DataFrame, b: pd.DataFrame, c: pd.DataFrame) -> str:
     partes = ["# Tablas de resultados para la memoria\n\nGeneradas por `python -m src.evaluacion.figuras` "
               "a partir de `resultados/`. No editar a mano.\n"]
+    pbi = pd.read_csv(res / "tiempos/powerbi_actualizacion.csv", encoding="utf-8-sig").groupby("n")["segundos"]
     g = e.groupby("n")
     a = pd.DataFrame({
         "Tickets": [TAMANOS[n] for n in g.groups],
@@ -197,11 +199,11 @@ def tablas(res: Path, e: pd.DataFrame, b: pd.DataFrame, c: pd.DataFrame) -> str:
         "Mín.–máx. (s)": [f"{num(x)}–{num(y)}" for x, y in zip(g["latencia_s"].min(), g["latencia_s"].max())],
         "Spark (s)": [num(v) for v in g["spark_s"].mean()],
         "Arranque Spark (s)": [num(v) for v in g["sesion_spark_s"].mean()],
+        "Latencia + Power BI (s)": [num(v + pbi.mean()[n]) for n, v in g["latencia_s"].mean().items()],
         "Ejecuciones con éxito": [f"{len(x)}/5" for _, x in g],
     })
     partes.append("## Escenario A: latencia del pipeline (5 ejecuciones por tamaño)\n\n" + md(a))
 
-    pbi = pd.read_csv(res / "tiempos/powerbi_actualizacion.csv", encoding="utf-8-sig").groupby("n")["segundos"]
     partes.append("## Actualización del modelo de Power BI (3 repeticiones)\n\n" + md(pd.DataFrame({
         "Tickets": [TAMANOS[n] for n in pbi.groups], "Media (s)": [num(v, 2) for v in pbi.mean()],
         "Mín.–máx. (s)": [f"{num(x, 2)}–{num(y, 2)}" for x, y in zip(pbi.min(), pbi.max())]})))
@@ -215,6 +217,23 @@ def tablas(res: Path, e: pd.DataFrame, b: pd.DataFrame, c: pd.DataFrame) -> str:
     partes.append("## Escenario A: detección de las anomalías inyectadas\n\n" + md(pd.DataFrame(filas, columns=[
         "Tickets", "Campos vacíos", "Valores no válidos", "Fechas incoherentes", "Referencias inexistentes",
         "Duplicados", "Tasa total", "Falsos positivos"])))
+
+    # Variabilidad entre las 5 ejecuciones e indicadores disponibles (escenario A)
+    filas = []
+    for n in TAMANOS:
+        rech = []
+        for k in range(1, 6):
+            inf = json.loads((res / f"calidad/n{n}/calidad_expA_r{k}_n{n}.json").read_text(encoding="utf-8"))
+            rech.append(sum(x["rechazados"] for x in inf["tablas"].values()))
+        ind = e[e["n"] == n]
+        filas.append([TAMANOS[n], " · ".join(num(x, 0) for x in rech),
+                      "0" if len(set(rech)) == 1 else num(pd.Series(rech).std()),
+                      f"{int(ind['indicadores_disponibles'].min())}/10 en las {len(ind)} ejecuciones"
+                      if ind["indicadores_disponibles"].nunique() == 1 else
+                      f"{int(ind['indicadores_disponibles'].min())}–{int(ind['indicadores_disponibles'].max())}/10"])
+    partes.append("## Escenario A: variabilidad entre ejecuciones e indicadores disponibles\n\n" + md(pd.DataFrame(
+        filas, columns=["Tickets", "Registros rechazados en cada ejecución (r1–r5)", "DE de los rechazados",
+                        "Indicadores disponibles"])))
 
     v = pd.read_csv(res / "calidad/verificacion_salida.csv")
     comp = pd.read_csv(res / "calidad/completitud_salida.csv").groupby("n")["pct_no_vacio"].min()
@@ -239,10 +258,13 @@ def tablas(res: Path, e: pd.DataFrame, b: pd.DataFrame, c: pd.DataFrame) -> str:
         "Total (min)": [num(v / 60) for v in bb["latencia_s"]],
         "Detección": [num(100 * v) + " %" for v in bb["tasa_deteccion"]],
         "Falsos positivos": bb["falsos_positivos"],
-        "Indicadores iguales": [f"{x}/{y}" for x, y in zip(bb["kpi_coincidentes"], bb["kpi_comparados"])]})))
+        "Valores iguales": [f"{x}/{y}" for x, y in zip(bb["kpi_coincidentes"], bb["kpi_comparados"])],
+        "Indicadores disponibles": [f"{x}/{y}" for x, y in zip(bb["indicadores_disponibles"], bb["indicadores_definidos"])],
+        "Indicadores correctos": [f"{x}/{y}" for x, y in zip(bb["indicadores_correctos"], bb["indicadores_definidos"])]})))
 
     partes.append("## Comparación de los escenarios A y B\n\n" + md(pd.DataFrame({
         "Tickets": [TAMANOS[n] for n in c["n"]], "A: media (s)": [num(v) for v in c["a_latencia_media"]],
+        "A + Power BI (s)": [num(v + pbi.mean()[n]) for n, v in zip(c["n"], c["a_latencia_media"])],
         "B: media (min)": [num(v / 60) for v in c["b_latencia_media"]],
         "B: rango (min)": [f"{num(bb[bb['n'] == n]['latencia_s'].min() / 60)}–{num(bb[bb['n'] == n]['latencia_s'].max() / 60)}"
                            for n in c["n"]],

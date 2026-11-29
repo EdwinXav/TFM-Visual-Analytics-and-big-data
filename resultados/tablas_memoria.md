@@ -4,12 +4,12 @@ Generadas por `python -m src.evaluacion.figuras` a partir de `resultados/`. No e
 
 ## Escenario A: latencia del pipeline (5 ejecuciones por tamaño)
 
-| Tickets | Latencia media (s) | DE (s) | Mín.–máx. (s) | Spark (s) | Arranque Spark (s) | Ejecuciones con éxito |
-|---|---|---|---|---|---|---|
-| 10³ | 35,4 | 1,6 | 32,9–37,2 | 34,0 | 7,7 | 5/5 |
-| 10⁴ | 35,0 | 2,7 | 32,9–38,0 | 33,7 | 7,4 | 5/5 |
-| 10⁵ | 39,2 | 0,9 | 38,2–40,5 | 37,9 | 8,1 | 5/5 |
-| 10⁶ | 53,7 | 3,0 | 49,9–56,8 | 52,6 | 8,8 | 5/5 |
+| Tickets | Latencia media (s) | DE (s) | Mín.–máx. (s) | Spark (s) | Arranque Spark (s) | Latencia + Power BI (s) | Ejecuciones con éxito |
+|---|---|---|---|---|---|---|---|
+| 10³ | 35,4 | 1,6 | 32,9–37,2 | 34,0 | 7,7 | 35,6 | 5/5 |
+| 10⁴ | 35,0 | 2,7 | 32,9–38,0 | 33,7 | 7,4 | 35,3 | 5/5 |
+| 10⁵ | 39,2 | 0,9 | 38,2–40,5 | 37,9 | 8,1 | 39,8 | 5/5 |
+| 10⁶ | 53,7 | 3,0 | 49,9–56,8 | 52,6 | 8,8 | 59,2 | 5/5 |
 
 ## Actualización del modelo de Power BI (3 repeticiones)
 
@@ -29,6 +29,15 @@ Generadas por `python -m src.evaluacion.figuras` a partir de `resultados/`. No e
 | 10⁵ | 1.000/1.000 | 1.000/1.000 | 1.000/1.000 | 1.000/1.000 | 65/65 | 100,0 % | 0 |
 | 10⁶ | 10.000/10.000 | 10.000/10.000 | 10.000/10.000 | 10.000/10.000 | 650/650 | 100,0 % | 0 |
 
+## Escenario A: variabilidad entre ejecuciones e indicadores disponibles
+
+| Tickets | Registros rechazados en cada ejecución (r1–r5) | DE de los rechazados | Indicadores disponibles |
+|---|---|---|---|
+| 10³ | 41 · 41 · 41 · 41 · 41 | 0 | 10/10 en las 5 ejecuciones |
+| 10⁴ | 406 · 406 · 406 · 406 · 406 | 0 | 10/10 en las 5 ejecuciones |
+| 10⁵ | 4.065 · 4.065 · 4.065 · 4.065 · 4.065 | 0 | 10/10 en las 5 ejecuciones |
+| 10⁶ | 40.650 · 40.650 · 40.650 · 40.650 · 40.650 | 0 | 10/10 en las 5 ejecuciones |
+
 ## Escenario A: calidad de la salida (verificación independiente)
 
 | Tickets | Registros en la salida (usuarios + equipos + tickets) | Incumplimientos (comprobaciones) | Anomalías residuales | Registros perdidos o duplicados | Completitud mínima |
@@ -40,19 +49,19 @@ Generadas por `python -m src.evaluacion.figuras` a partir de `resultados/`. No e
 
 ## Escenario B: repeticiones en Excel
 
-| Tickets | Rep. | F1 (min) | F2 (min) | F3 (min) | F4 (min) | Total (min) | Detección | Falsos positivos | Indicadores iguales |
-|---|---|---|---|---|---|---|---|---|---|
-| 10³ | 1 | 7,9 | 17,1 | 9,3 | 5,9 | 40,2 | 97,6 % | 66 | 26/46 |
-| 10³ | 2 | 8,0 | 14,0 | 5,0 | 8,0 | 35,0 | 100,0 % | 0 | 46/46 |
-| 10⁴ | 1 | 5,0 | 11,0 | 4,0 | 6,0 | 26,0 | 100,0 % | 0 | 48/48 |
-| 10⁴ | 2 | 5,0 | 12,0 | 4,0 | 6,0 | 27,0 | 100,0 % | 0 | 48/48 |
+| Tickets | Rep. | F1 (min) | F2 (min) | F3 (min) | F4 (min) | Total (min) | Detección | Falsos positivos | Valores iguales | Indicadores disponibles | Indicadores correctos |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 10³ | 1 | 7,9 | 17,1 | 9,3 | 5,9 | 40,2 | 97,6 % | 66 | 26/46 | 9/10 | 6/10 |
+| 10³ | 2 | 8,0 | 14,0 | 5,0 | 8,0 | 35,0 | 100,0 % | 0 | 46/46 | 10/10 | 10/10 |
+| 10⁴ | 1 | 5,0 | 11,0 | 4,0 | 6,0 | 26,0 | 100,0 % | 0 | 48/48 | 10/10 | 10/10 |
+| 10⁴ | 2 | 5,0 | 12,0 | 4,0 | 6,0 | 27,0 | 100,0 % | 0 | 48/48 | 10/10 | 10/10 |
 
 ## Comparación de los escenarios A y B
 
-| Tickets | A: media (s) | B: media (min) | B: rango (min) | B/A |
-|---|---|---|---|---|
-| 10³ | 35,4 | 37,6 | 35,0–40,2 | 63,7 |
-| 10⁴ | 35,0 | 26,5 | 26,0–27,0 | 45,4 |
+| Tickets | A: media (s) | A + Power BI (s) | B: media (min) | B: rango (min) | B/A |
+|---|---|---|---|---|---|
+| 10³ | 35,4 | 35,6 | 37,6 | 35,0–40,2 | 63,7 |
+| 10⁴ | 35,0 | 35,3 | 26,5 | 26,0–27,0 | 45,4 |
 
 ## Validación SUS
 

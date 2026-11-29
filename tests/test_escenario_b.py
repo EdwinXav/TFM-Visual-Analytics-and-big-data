@@ -59,3 +59,15 @@ def test_categoria_sin_registros_no_es_discrepancia():
     ])
     r = comparar_kpi(excel, _kpi(1.0))
     assert r["coincidentes"] == 1 and not r["sin_emparejar"] and not r["distintos"]
+
+
+def test_disponibilidad_por_indicador():
+    from src.evaluacion.escenario_b import por_indicador
+    ref = pd.DataFrame([{"kpi": k, "dimension": "total", "categoria": "total", "valor": 1.0} for k in ["K1", "K2", "K3"]])
+    excel = pd.DataFrame([{"kpi": "K1", "dimension": "total", "categoria": "total", "valor": 1.0, "error_excel": False},
+                          {"kpi": "K2", "dimension": "total", "categoria": "total", "valor": 5.0, "error_excel": False},
+                          {"kpi": "K3", "dimension": "total", "categoria": "total", "valor": float("nan"),
+                           "error_excel": True}])
+    r = por_indicador(excel, ref, comparar_kpi(excel, ref))
+    assert (r["definidos"], r["disponibles"], r["correctos"]) == (3, 2, 1)
+    assert r["no_disponibles"] == ["K3"] and r["incorrectos"] == ["K2"]

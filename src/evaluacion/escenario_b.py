@@ -63,12 +63,31 @@ def comparar_kpi(excel: pd.DataFrame, pipeline: pd.DataFrame, tolerancia: float 
     }
 
 
+def por_indicador(excel: pd.DataFrame, pipeline: pd.DataFrame, comparacion: dict) -> dict:
+    """Disponibilidad por indicador (K1–K10), como en el escenario A.
+
+    Disponible: Excel lo exporta y ninguno de sus valores es un error de fórmula.
+    Correcto: disponible y con todos sus valores iguales a los del pipeline (dentro de la tolerancia).
+    """
+    definidos = sorted(pipeline["kpi"].unique(), key=lambda k: int(k[1:]))
+    con_error = set(excel.loc[excel.get("error_excel", pd.Series(False, index=excel.index)), "kpi"])
+    disponibles = [k for k in definidos if k in set(excel["kpi"]) and k not in con_error]
+    fallan = {f["kpi"] for f in comparacion["distintos"] + comparacion["sin_emparejar"]}
+    correctos = [k for k in disponibles if k not in fallan]
+    return {"definidos": len(definidos), "disponibles": len(disponibles), "correctos": len(correctos),
+            "no_disponibles": [k for k in definidos if k not in disponibles],
+            "incorrectos": [k for k in disponibles if k in fallan]}
+
+
 def evaluar(n: int, rechazados: Path, kpi: Path, base: Path | None = None) -> dict:
     r = rutas(base or base_dir(), n)
     iny = pd.read_csv(r["raw"] / "anomalias_inyectadas.csv", dtype=str, keep_default_na=False)
+    excel, ref = leer_kpi_excel(kpi), pd.read_parquet(r["analytics"] / "kpi_resumen.parquet")
+    indicadores = comparar_kpi(excel, ref)
     return {
         "deteccion": comparar(iny[["tabla", "clave", "familia"]], leer_rechazados(rechazados)),
-        "indicadores": comparar_kpi(leer_kpi_excel(kpi), pd.read_parquet(r["analytics"] / "kpi_resumen.parquet")),
+        "indicadores": indicadores,
+        "por_indicador": por_indicador(excel, ref, indicadores),
     }
 
 

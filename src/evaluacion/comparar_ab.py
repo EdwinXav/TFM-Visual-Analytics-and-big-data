@@ -70,10 +70,12 @@ def calidad_b(n: int, k: int, carpeta: Path, base: Path | None = None) -> dict:
     from src.evaluacion.escenario_b import evaluar  # importa el pipeline (PySpark): solo si hace falta
 
     ev = evaluar(n, rech, kpi, base)
-    d, i = ev["deteccion"], ev["indicadores"]
+    d, i, k = ev["deteccion"], ev["indicadores"], ev["por_indicador"]
     return {"tasa_deteccion": d["tasa_deteccion"], "falsos_positivos": d["falsos_positivos"],
             "kpi_comparados": i["valores_comparados"], "kpi_coincidentes": i["coincidentes"],
-            "kpi_sin_emparejar": len(i["sin_emparejar"])}
+            "kpi_sin_emparejar": len(i["sin_emparejar"]),
+            "indicadores_definidos": k["definidos"], "indicadores_disponibles": k["disponibles"],
+            "indicadores_correctos": k["correctos"], "indicadores_incorrectos": " ".join(k["incorrectos"])}
 
 
 def resumir(a: pd.DataFrame, b: pd.DataFrame) -> pd.DataFrame:
