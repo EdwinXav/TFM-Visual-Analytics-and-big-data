@@ -1,0 +1,89 @@
+n,tabla,comprobacion,registros,incumplimientos
+1000,dim_usuario,completitud,50,0
+1000,dim_equipo,completitud,65,0
+1000,fact_tickets,completitud,960,0
+1000,dim_usuario,validez,50,0
+1000,dim_equipo,validez,65,0
+1000,fact_tickets,validez,960,0
+1000,dim_equipo,consistencia_temporal,65,0
+1000,fact_tickets,consistencia_temporal,960,0
+1000,dim_usuario,unicidad,50,0
+1000,dim_equipo,unicidad,65,0
+1000,fact_tickets,unicidad,960,0
+1000,dim_equipo,integridad_referencial,65,0
+1000,fact_tickets,integridad_referencial,960,0
+1000,dim_usuario,anomalias_residuales,0,0
+1000,dim_equipo,anomalias_residuales,1,0
+1000,fact_tickets,anomalias_residuales,40,0
+1000,dim_usuario,raw = curated + quarantine,50,0
+1000,dim_usuario,analytics = curated,50,0
+1000,dim_equipo,raw = curated + quarantine,66,0
+1000,dim_equipo,analytics = curated,65,0
+1000,fact_tickets,raw = curated + quarantine,1000,0
+1000,fact_tickets,analytics = curated,960,0
+10000,dim_usuario,completitud,500,0
+10000,dim_equipo,completitud,650,0
+10000,fact_tickets,completitud,9600,0
+10000,dim_usuario,validez,500,0
+10000,dim_equipo,validez,650,0
+10000,fact_tickets,validez,9600,0
+10000,dim_equipo,consistencia_temporal,650,0
+10000,fact_tickets,consistencia_temporal,9600,0
+10000,dim_usuario,unicidad,500,0
+10000,dim_equipo,unicidad,650,0
+10000,fact_tickets,unicidad,9600,0
+10000,dim_equipo,integridad_referencial,650,0
+10000,fact_tickets,integridad_referencial,9600,0
+10000,dim_usuario,anomalias_residuales,0,0
+10000,dim_equipo,anomalias_residuales,6,0
+10000,fact_tickets,anomalias_residuales,400,0
+10000,dim_usuario,raw = curated + quarantine,500,0
+10000,dim_usuario,analytics = curated,500,0
+10000,dim_equipo,raw = curated + quarantine,656,0
+10000,dim_equipo,analytics = curated,650,0
+10000,fact_tickets,raw = curated + quarantine,10000,0
+10000,fact_tickets,analytics = curated,9600,0
+100000,dim_usuario,completitud,5000,0
+100000,dim_equipo,completitud,6500,0
+100000,fact_tickets,completitud,96000,0
+100000,dim_usuario,validez,5000,0
+100000,dim_equipo,validez,6500,0
+100000,fact_tickets,validez,96000,0
+100000,dim_equipo,consistencia_temporal,6500,0
+100000,fact_tickets,consistencia_temporal,96000,0
+100000,dim_usuario,unicidad,5000,0
+100000,dim_equipo,unicidad,6500,0
+100000,fact_tickets,unicidad,96000,0
+100000,dim_equipo,integridad_referencial,6500,0
+100000,fact_tickets,integridad_referencial,96000,0
+100000,dim_usuario,anomalias_residuales,0,0
+100000,dim_equipo,anomalias_residuales,65,0
+100000,fact_tickets,anomalias_residuales,4000,0
+100000,dim_usuario,raw = curated + quarantine,5000,0
+100000,dim_usuario,analytics = curated,5000,0
+100000,dim_equipo,raw = curated + quarantine,6565,0
+100000,dim_equipo,analytics = curated,6500,0
+100000,fact_tickets,raw = curated + quarantine,100000,0
+100000,fact_tickets,analytics = curated,96000,0
+1000000,dim_usuario,completitud,50000,0
+1000000,dim_equipo,completitud,65000,0
+1000000,fact_tickets,completitud,960000,0
+1000000,dim_usuario,validez,50000,0
+1000000,dim_equipo,validez,65000,0
+1000000,fact_tickets,validez,960000,0
+1000000,dim_equipo,consistencia_temporal,65000,0
+1000000,fact_tickets,consistencia_temporal,960000,0
+1000000,dim_usuario,unicidad,50000,0
+1000000,dim_equipo,unicidad,65000,0
+1000000,fact_tickets,unicidad,960000,0
+1000000,dim_equipo,integridad_referencial,65000,0
+1000000,fact_tickets,integridad_referencial,960000,0
+1000000,dim_usuario,anomalias_residuales,0,0
+1000000,dim_equipo,anomalias_residuales,650,0
+1000000,fact_tickets,anomalias_residuales,40000,0
+1000000,dim_usuario,raw = curated + quarantine,50000,0
+1000000,dim_usuario,analytics = curated,50000,0
+1000000,dim_equipo,raw = curated + quarantine,65650,0
+1000000,dim_equipo,analytics = curated,65000,0
+1000000,fact_tickets,raw = curated + quarantine,1000000,0
+1000000,fact_tickets,analytics = curated,960000,0

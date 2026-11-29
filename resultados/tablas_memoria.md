@@ -29,6 +29,15 @@ Generadas por `python -m src.evaluacion.figuras` a partir de `resultados/`. No e
 | 10⁵ | 1.000/1.000 | 1.000/1.000 | 1.000/1.000 | 1.000/1.000 | 65/65 | 100,0 % | 0 |
 | 10⁶ | 10.000/10.000 | 10.000/10.000 | 10.000/10.000 | 10.000/10.000 | 650/650 | 100,0 % | 0 |
 
+## Escenario A: calidad de la salida (verificación independiente)
+
+| Tickets | Registros en la salida (usuarios + equipos + tickets) | Incumplimientos (comprobaciones) | Anomalías residuales | Registros perdidos o duplicados | Completitud mínima |
+|---|---|---|---|---|---|
+| 10³ | 1.075 | 0 de 13 | 0 | 0 | 100,0 % |
+| 10⁴ | 10.750 | 0 de 13 | 0 | 0 | 100,0 % |
+| 10⁵ | 107.500 | 0 de 13 | 0 | 0 | 100,0 % |
+| 10⁶ | 1.075.000 | 0 de 13 | 0 | 0 | 100,0 % |
+
 ## Escenario B: repeticiones en Excel
 
 | Tickets | Rep. | F1 (min) | F2 (min) | F3 (min) | F4 (min) | Total (min) | Detección | Falsos positivos | Indicadores iguales |

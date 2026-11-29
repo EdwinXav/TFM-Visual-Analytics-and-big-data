@@ -216,6 +216,22 @@ def tablas(res: Path, e: pd.DataFrame, b: pd.DataFrame, c: pd.DataFrame) -> str:
         "Tickets", "Campos vacíos", "Valores no válidos", "Fechas incoherentes", "Referencias inexistentes",
         "Duplicados", "Tasa total", "Falsos positivos"])))
 
+    v = pd.read_csv(res / "calidad/verificacion_salida.csv")
+    comp = pd.read_csv(res / "calidad/completitud_salida.csv").groupby("n")["pct_no_vacio"].min()
+    es_regla = ~v["comprobacion"].isin(["anomalias_residuales", "raw = curated + quarantine", "analytics = curated"])
+    filas = []
+    for n, g in v.groupby("n"):
+        r_ = g[es_regla.loc[g.index]]
+        salida = g[g["comprobacion"] == "analytics = curated"]["registros"].sum()
+        filas.append([TAMANOS[n], num(salida, 0), f"{int(r_['incumplimientos'].sum())} de {len(r_)}",
+                      int(g[g["comprobacion"] == "anomalias_residuales"]["incumplimientos"].sum()),
+                      int(g[g["comprobacion"].isin(["raw = curated + quarantine", "analytics = curated"])]
+                          ["incumplimientos"].sum()),
+                      num(comp[n]) + " %"])
+    partes.append("## Escenario A: calidad de la salida (verificación independiente)\n\n" + md(pd.DataFrame(filas, columns=[
+        "Tickets", "Registros en la salida (usuarios + equipos + tickets)", "Incumplimientos (comprobaciones)", "Anomalías residuales",
+        "Registros perdidos o duplicados", "Completitud mínima"])))
+
     bb = b.sort_values(["n", "repeticion"])
     partes.append("## Escenario B: repeticiones en Excel\n\n" + md(pd.DataFrame({
         "Tickets": [TAMANOS[n] for n in bb["n"]], "Rep.": bb["repeticion"],
