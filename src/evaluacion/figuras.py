@@ -270,6 +270,23 @@ def tablas(res: Path, e: pd.DataFrame, b: pd.DataFrame, c: pd.DataFrame) -> str:
                            for n in c["n"]],
         "B/A": [num(v, 1) for v in c["cociente_b_a"]]})))
 
+    fx = res / "tiempos/excel_escalabilidad.csv"
+    if fx.exists():
+        x = pd.read_csv(fx, encoding="utf-8-sig")
+        filas = []
+        for n, g in x.groupby("n"):
+            ok = g[g["completado"] == "si"]
+            if len(ok):
+                filas.append([TAMANOS[n], len(ok), num(ok["importacion_s"].mean()), num(ok["formulas_y_calculo_s"].mean()),
+                              num(ok["recalculo_completo_s"].mean(), 2), num(ok["guardado_s"].mean()),
+                              num(ok["libro_mb"].mean(), 2), f"{num(ok['k1'].iloc[0], 0)} / {num(ok['rechazados'].iloc[0], 0)}"])
+            else:
+                filas.append([TAMANOS[n], 0, "", "", "", "", "", str(g["completado"].iloc[0])])
+        partes.append("## Prueba complementaria: escalabilidad de Excel (automatizada, sin trabajo manual)\n\n"
+                      + md(pd.DataFrame(filas, columns=[
+                          "Tickets", "Ejecuciones", "Importación (s)", "Fórmulas y cálculo (s)",
+                          "Recálculo completo (s)", "Guardado (s)", "Libro (MB)", "K1 / rechazados"])))
+
     s = pd.read_csv(res / "sus/sus_resumen.csv").iloc[0]
     partes.append("## Validación SUS\n\n" + md(pd.DataFrame([{
         "Participantes": int(s["n"]), "Media": num(s["media"]), "DE": num(s["desviacion"]),

@@ -63,6 +63,14 @@ Generadas por `python -m src.evaluacion.figuras` a partir de `resultados/`. No e
 | 10³ | 35,4 | 35,6 | 37,6 | 35,0–40,2 | 63,7 |
 | 10⁴ | 35,0 | 35,3 | 26,5 | 26,0–27,0 | 45,4 |
 
+## Prueba complementaria: escalabilidad de Excel (automatizada, sin trabajo manual)
+
+| Tickets | Ejecuciones | Importación (s) | Fórmulas y cálculo (s) | Recálculo completo (s) | Guardado (s) | Libro (MB) | K1 / rechazados |
+|---|---|---|---|---|---|---|---|
+| 10³ | 2 | 3,8 | 0,9 | 0,02 | 0,1 | 0,25 | 960 / 41 |
+| 10⁴ | 2 | 3,3 | 12,8 | 0,73 | 0,6 | 2,17 | 9.600 / 406 |
+| 10⁵ | 1 | 5,3 | 1.246,5 | 51,80 | 4,5 | 21,63 | 96.000 / 4.065 |
+
 ## Validación SUS
 
 | Participantes | Media | DE | Mediana | Rango | IC 95 % | Respuestas extremas |
