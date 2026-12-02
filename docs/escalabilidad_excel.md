@@ -9,7 +9,7 @@ tickets caben en una hoja.
   libro desde `data/raw/n<N>` y cronometra: importación con Power Query, inserción de las fórmulas con el
   cálculo automático (incluye calcularlas, como al trabajar a mano), recálculo completo forzado
   (`CalculateFull`) y guardado. Comprueba K1 y el número de rechazados.
-- **Ejecución (29/11/2026):** Excel 365 en el portátil del autor, sin otras tareas. 2 ejecuciones con
+- **Ejecución (29/11/2026):** Excel 365 en el equipo de sobremesa del autor (el mismo de los escenarios A y B), sin otras tareas. 2 ejecuciones con
   10^3 y 10^4; 1 con 10^5, con un límite de 30 minutos (no se alcanzó). 10^6 no se ejecutó.
 - **Resultados:** `resultados/tiempos/excel_escalabilidad.csv` (tabla en `resultados/tablas_memoria.md`).
 
